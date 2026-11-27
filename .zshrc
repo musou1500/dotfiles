@@ -9,8 +9,12 @@ alias tf='terraform'
 alias ls='ls --color=auto'
 
 setopt share_history
-bindkey "^[[1;5C" forward-word
-bindkey "^[[1;5D" backward-word
+# Ctrl + 矢印 / Backspace / Delete で単語単位に移動・削除する
+WORDCHARS=${WORDCHARS//\/}             # "/" を単語の区切りにする
+bindkey "^[[1;5C" forward-word         # Ctrl + →
+bindkey "^[[1;5D" backward-word        # Ctrl + ←
+bindkey "^H" backward-kill-word        # Ctrl + Backspace
+bindkey "^[[3;5~" kill-word            # Ctrl + Delete
 
 autoload -Uz compinit && compinit
 
